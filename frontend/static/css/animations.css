@@ -1,0 +1,56 @@
+.shape {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(2px);
+    opacity: 0.75;
+    animation: floatShape 8s ease-in-out infinite;
+}
+
+.shape-one {
+    right: 10%;
+    top: 18%;
+    width: 140px;
+    height: 140px;
+    background: rgba(59, 130, 246, 0.28);
+}
+
+.shape-two {
+    right: 30%;
+    bottom: 8%;
+    width: 90px;
+    height: 90px;
+    background: rgba(34, 197, 94, 0.20);
+    animation-delay: 1.2s;
+}
+
+@keyframes floatShape {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(0, -18px, 0) scale(1.05);
+    }
+}
+
+.btn {
+    transition: transform 180ms ease, filter 180ms ease, border-color 180ms ease;
+}
+
+.progress-bar {
+    animation: progressLoad 900ms ease both;
+}
+
+@keyframes progressLoad {
+    from {
+        width: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+    }
+}

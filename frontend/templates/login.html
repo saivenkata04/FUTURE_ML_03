@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Candidate Login | Resume Skill Advisor{% endblock %}
+
+{% block content %}
+<section class="login-section">
+    <div class="login-card glass-panel">
+        <div class="section-heading text-center">
+            <span>Candidate</span>
+            <h2>Login</h2>
+        </div>
+        <form class="login-form" method="post" action="{{ url_for('login') }}">
+            <div>
+                <label class="form-label" for="candidateEmail">Email</label>
+                <input class="form-control" id="candidateEmail" name="email" type="email" placeholder="candidate@example.com" required>
+            </div>
+            <div>
+                <label class="form-label" for="candidatePassword">Password</label>
+                <input class="form-control" id="candidatePassword" name="password" type="password" placeholder="Enter password" required>
+            </div>
+            <button class="btn btn-gradient w-100" type="submit">
+                <i class="fa-solid fa-right-to-bracket me-2"></i>Login
+            </button>
+        </form>
+        <div class="signup-prompt">
+            <span>New candidate?</span>
+            <a href="#signupForm">Sign up</a>
+        </div>
+        <form class="login-form signup-form" id="signupForm">
+            <div>
+                <label class="form-label" for="signupName">Full Name</label>
+                <input class="form-control" id="signupName" type="text" placeholder="Enter your name" required>
+            </div>
+            <div>
+                <label class="form-label" for="signupEmail">Email</label>
+                <input class="form-control" id="signupEmail" type="email" placeholder="candidate@example.com" required>
+            </div>
+            <div>
+                <label class="form-label" for="signupPassword">Password</label>
+                <input class="form-control" id="signupPassword" type="password" placeholder="Create password" required>
+            </div>
+            <button class="btn btn-glass w-100" type="submit">
+                <i class="fa-solid fa-user-plus me-2"></i>Sign Up
+            </button>
+        </form>
+    </div>
+</section>
+{% endblock %}

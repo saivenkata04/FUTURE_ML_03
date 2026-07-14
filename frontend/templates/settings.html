@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Settings | Resume Screening System{% endblock %}
+{% block content %}
+<section class="container-fluid section-space pt-nav">
+    <div class="section-heading">
+        <span>Settings</span>
+        <h2>Dashboard Preferences</h2>
+    </div>
+    <div class="settings-grid">
+        <div class="settings-card"><label>Theme Mode</label><select class="form-select"><option>Dark Mode</option><option>Light Mode</option></select></div>
+        <div class="settings-card"><label>Theme Color</label><input class="form-control form-control-color" type="color" value="#3B82F6"></div>
+        <div class="settings-card"><label>Chart Color</label><input class="form-control form-control-color" type="color" value="#22C55E"></div>
+        <div class="settings-card"><label>Animation</label><select class="form-select"><option>Enabled</option><option>Reduced Motion</option></select></div>
+        <div class="settings-card"><label>Table Size</label><select class="form-select"><option>Comfortable</option><option>Compact</option></select></div>
+        <div class="settings-card"><label>Export Format</label><select class="form-select"><option>CSV + PNG</option><option>ZIP</option><option>PDF</option></select></div>
+    </div>
+</section>
+{% endblock %}

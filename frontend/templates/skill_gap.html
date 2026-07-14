@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Skill Gap Analysis | Resume Screening System{% endblock %}
+{% block content %}
+<section class="container-fluid section-space pt-nav">
+    <div class="section-heading">
+        <span>Skill Gap Analysis</span>
+        <h2>Matched and Missing Skills by Candidate</h2>
+    </div>
+    <div class="table-toolbar">
+        <input class="form-control" id="candidateSearch" type="search" placeholder="Search candidate, job role, or skill">
+        <a class="btn btn-glass" href="{{ url_for('download_file', filename='skill_gap_report.csv') }}">
+            <i class="fa-solid fa-download me-2"></i>Export Skill Gap CSV
+        </a>
+    </div>
+    <div class="table-responsive glass-panel">
+        <table class="table table-dark table-hover align-middle premium-table" id="candidateTable">
+            <thead>
+                <tr>
+                    <th>Candidate</th>
+                    <th>Job Role</th>
+                    <th>Matched Skills</th>
+                    <th>Missing Skills</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in gaps %}
+                <tr>
+                    <td>{{ row.candidate }}</td>
+                    <td>{{ row.job_title }}</td>
+                    <td>
+                        {% for skill in row.matched_skills.split(",") if row.matched_skills %}
+                        <span class="skill-badge matched">{{ skill.strip() }}</span>
+                        {% else %}
+                        <span class="text-secondary">None listed</span>
+                        {% endfor %}
+                    </td>
+                    <td>
+                        {% for skill in row.missing_skills.split(",") if row.missing_skills %}
+                        <span class="skill-badge missing">{{ skill.strip() }}</span>
+                        {% else %}
+                        <span class="skill-badge matched">No missing skills</span>
+                        {% endfor %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

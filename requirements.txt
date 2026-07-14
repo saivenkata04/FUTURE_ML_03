@@ -1,0 +1,8 @@
+pandas
+scikit-learn
+matplotlib
+jupyter
+wordcloud
+flask
+spacy
+PyPDF2

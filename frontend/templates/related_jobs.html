@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Related Jobs | Resume Screening System{% endblock %}
+{% block content %}
+<section class="container-fluid section-space pt-nav">
+    <div class="section-heading">
+        <span>Related Jobs</span>
+        <h2>Jobs Matched to the Uploaded Resume</h2>
+    </div>
+    <div class="table-toolbar">
+        <input class="form-control" id="candidateSearch" type="search" placeholder="Search job title, matched skills, or missing skills">
+        <a class="btn btn-glass" href="{{ url_for('download_file', filename='ranking.csv') }}">
+            <i class="fa-solid fa-download me-2"></i>Export Matches
+        </a>
+    </div>
+
+    {% if jobs %}
+    <div class="row g-4 mb-4">
+        {% for job in jobs[:6] %}
+        <div class="col-lg-4">
+            <div class="job-card h-100">
+                <div class="d-flex justify-content-between gap-3">
+                    <div>
+                        <span class="muted">Matched Role</span>
+                        <h4>{{ job.job_title }}</h4>
+                    </div>
+                    <span class="job-score score-badge" data-score="{{ job.final_score }}">{{ job.final_score }}</span>
+                </div>
+                <div class="progress my-3">
+                    <div class="progress-bar" style="width: {{ job.final_score }}%"></div>
+                </div>
+                <p><strong>Similarity:</strong> {{ job.similarity }}%</p>
+                <p><strong>Skill Match:</strong> {{ job.skill_match }}%</p>
+                <p class="mb-1"><strong>Matched Skills:</strong></p>
+                <p>{{ job.matched_skills or "No matched skills listed" }}</p>
+                <p class="mb-1"><strong>Skills to Improve:</strong></p>
+                <p>{{ job.missing_skills or "No missing skills listed" }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="table-responsive glass-panel">
+        <table class="table table-dark table-hover align-middle premium-table" id="candidateTable">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Job Title</th>
+                    <th>Similarity</th>
+                    <th>Skill Match</th>
+                    <th>Final Score</th>
+                    <th>Matched Skills</th>
+                    <th>Missing Skills</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for job in jobs %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ job.job_title }}</td>
+                    <td>{{ job.similarity }}%</td>
+                    <td>{{ job.skill_match }}%</td>
+                    <td><span class="score-badge" data-score="{{ job.final_score }}">{{ job.final_score }}</span></td>
+                    <td>{{ job.matched_skills or "None listed" }}</td>
+                    <td>{{ job.missing_skills or "None listed" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="glass-panel p-4">
+        <h4>No related jobs generated yet.</h4>
+        <p class="muted mb-0">Upload a resume CSV on the home page and click <strong>Find Related Jobs</strong>.</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

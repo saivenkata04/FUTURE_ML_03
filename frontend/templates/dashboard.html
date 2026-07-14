@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Resume Screening System{% endblock %}
+{% block content %}
+<section class="container-fluid section-space pt-nav">
+    <div class="section-heading" data-aos="fade-up">
+        <span>Dashboard</span>
+        <h2>Candidate Screening Overview</h2>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-3"><div class="kpi-card"><i class="fa-solid fa-users"></i><h3 data-counter="{{ summary.total_candidates }}">{{ summary.total_candidates }}</h3><p>Total Candidates</p></div></div>
+        <div class="col-md-3"><div class="kpi-card"><i class="fa-solid fa-gauge-high"></i><h3>{{ summary.average_score }}</h3><p>Average Final Score</p></div></div>
+        <div class="col-md-3"><div class="kpi-card"><i class="fa-solid fa-star"></i><h3>{{ summary.highest_score }}</h3><p>Highest Score</p></div></div>
+        <div class="col-md-3"><div class="kpi-card"><i class="fa-solid fa-layer-group"></i><h3>{{ summary.available_roles }}</h3><p>Available Job Roles</p></div></div>
+    </div>
+    <div class="row g-4 mt-1">
+        <div class="col-xl-7"><div class="chart-card"><canvas id="rankingChart"></canvas></div></div>
+        <div class="col-xl-5"><div class="chart-card"><canvas id="scoreDistributionChart"></canvas></div></div>
+        <div class="col-xl-6"><div class="chart-card"><canvas id="comparisonChart"></canvas></div></div>
+        <div class="col-xl-6"><div class="chart-card"><canvas id="missingSkillsChart"></canvas></div></div>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}<script>loadDashboardCharts();</script>{% endblock %}

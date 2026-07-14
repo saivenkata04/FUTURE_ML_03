@@ -1,0 +1,195 @@
+.table-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.table-toolbar .form-control {
+    max-width: 460px;
+    border-color: var(--border);
+    color: var(--text);
+    background: rgba(30, 41, 59, 0.72);
+}
+
+.premium-table {
+    margin: 0;
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: rgba(59, 130, 246, 0.12);
+}
+
+.premium-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    border-bottom: 1px solid var(--border);
+    color: #bfdbfe;
+    background: rgba(15, 23, 42, 0.96);
+    white-space: nowrap;
+}
+
+.premium-table td {
+    border-color: rgba(203, 213, 225, 0.08);
+    color: var(--secondary);
+    vertical-align: middle;
+}
+
+.score-badge {
+    display: inline-flex;
+    min-width: 62px;
+    justify-content: center;
+    border-radius: 999px;
+    padding: 0.35rem 0.65rem;
+    font-weight: 800;
+    background: rgba(59, 130, 246, 0.14);
+}
+
+.modal-glass {
+    color: var(--text);
+    background: rgba(15, 23, 42, 0.96);
+}
+
+.circular-score {
+    --score: 0%;
+    display: grid;
+    width: 168px;
+    height: 168px;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--text);
+    font-size: 2rem;
+    font-weight: 800;
+    background:
+        radial-gradient(circle closest-side, #0f172a 72%, transparent 73%),
+        conic-gradient(var(--success) var(--score), rgba(203, 213, 225, 0.12) 0);
+}
+
+.mini-stat,
+.settings-card,
+.report-card {
+    height: 100%;
+    padding: 1.15rem;
+}
+
+.mini-stat strong {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 1.55rem;
+}
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.settings-card label {
+    display: block;
+    color: var(--secondary);
+    margin-bottom: 0.6rem;
+    font-weight: 700;
+}
+
+.settings-card .form-select,
+.settings-card .form-control {
+    border-color: var(--border);
+    color: var(--text);
+    background-color: rgba(15, 23, 42, 0.68);
+}
+
+.report-card {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.report-card i {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    place-items: center;
+    border-radius: 16px;
+    color: var(--text);
+    background: linear-gradient(135deg, var(--primary), var(--success));
+    font-size: 1.3rem;
+}
+
+.report-card h5 {
+    margin: 0 0 0.25rem;
+}
+
+.job-card {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.78));
+    box-shadow: 0 22px 58px rgba(2, 6, 23, 0.28);
+    transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.job-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(34, 197, 94, 0.45);
+}
+
+.job-card h4 {
+    margin-top: 0.35rem;
+    line-height: 1.28;
+}
+
+.job-score {
+    height: fit-content;
+}
+
+.analysis-card,
+.recommendation-card {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.25rem;
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.78));
+    box-shadow: 0 22px 58px rgba(2, 6, 23, 0.28);
+}
+
+.analysis-card h3,
+.recommendation-card h4 {
+    margin-bottom: 1rem;
+}
+
+.skill-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.trend-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(203, 213, 225, 0.10);
+}
+
+.trend-row span,
+.recommendation-card span {
+    color: #93c5fd;
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.recommendation-card {
+    height: 100%;
+    transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.recommendation-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(245, 158, 11, 0.5);
+}
+
+.recommendation-card p {
+    color: var(--secondary);
+    margin-bottom: 0;
+}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Analytics | Resume Screening System{% endblock %}
+{% block content %}
+<section class="container-fluid section-space pt-nav">
+    <div class="section-heading">
+        <span>Analytics</span>
+        <h2>Screening Intelligence</h2>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-2"><div class="mini-stat"><span>Avg Similarity</span><strong>{{ summary.average_similarity }}</strong></div></div>
+        <div class="col-md-2"><div class="mini-stat"><span>Avg Skill Match</span><strong>{{ summary.average_skill_match }}</strong></div></div>
+        <div class="col-md-2"><div class="mini-stat"><span>Avg Score</span><strong>{{ summary.average_score }}</strong></div></div>
+        <div class="col-md-2"><div class="mini-stat"><span>Highest</span><strong>{{ summary.highest_score }}</strong></div></div>
+        <div class="col-md-2"><div class="mini-stat"><span>Lowest</span><strong>{{ summary.lowest_score }}</strong></div></div>
+        <div class="col-md-2"><div class="mini-stat"><span>Median</span><strong>{{ summary.median_score }}</strong></div></div>
+    </div>
+    <div class="row g-4 mt-1">
+        <div class="col-xl-6"><div class="chart-card"><canvas id="skillMatchChart"></canvas></div></div>
+        <div class="col-xl-6"><div class="chart-card"><canvas id="topSkillsChart"></canvas></div></div>
+        <div class="col-xl-12"><div class="chart-card"><canvas id="technologyChart"></canvas></div></div>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}<script>loadAnalyticsCharts();</script>{% endblock %}

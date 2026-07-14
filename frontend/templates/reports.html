@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Reports | Resume Screening System{% endblock %}
+{% block content %}
+<section class="container-fluid section-space pt-nav">
+    <div class="section-heading">
+        <span>Reports</span>
+        <h2>Download Screening Reports</h2>
+    </div>
+    <div class="d-flex flex-wrap gap-3 mb-4">
+        <form method="post" action="{{ url_for('analyze') }}"><button class="btn btn-gradient" type="submit"><i class="fa-solid fa-file-circle-plus me-2"></i>Generate Report</button></form>
+        <a class="btn btn-glass" href="{{ url_for('download_zip') }}"><i class="fa-solid fa-file-zipper me-2"></i>Download ZIP Report</a>
+        <button class="btn btn-glass" onclick="window.print()"><i class="fa-solid fa-file-pdf me-2"></i>Download PDF</button>
+    </div>
+    <div class="row g-4">
+        {% for file in files %}
+        <div class="col-md-6 col-xl-4">
+            <div class="report-card">
+                <i class="fa-solid fa-file-arrow-down"></i>
+                <div>
+                    <h5>{{ file.name }}</h5>
+                    {% if file.exists %}
+                    <a href="{{ url_for('download_file', filename=file.name) }}">Download</a>
+                    {% else %}
+                    <span class="text-warning">Not generated</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
